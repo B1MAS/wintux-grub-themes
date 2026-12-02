@@ -1,29 +1,29 @@
-# WinTux для Kali Linux и Windows 11
+# WinTux for Kali Linux and Windows 11
 
-Две темы GRUB для экрана **1920×1200**. При выборе Kali подсвечивается левая ладонь, при выборе Windows 11 загорается синий знак справа. Каждая GIF показывает два кадра темы крупным планом. В меню кадр меняется при выборе пункта стрелками.
+Two **1920×1200** GRUB themes for a dual-boot setup. Use the arrow keys to select Kali Linux and the left hand lights up. Select Windows 11 and the Windows logo in the right hand glows blue. Each GIF shows a close-up of both menu states.
 
-| Бирюзовый дракон Kali | Классический пингвин Tux |
+| Turquoise Kali dragon | Classic Tux penguin |
 | --- | --- |
-| ![Дракон Kali и Windows 11](previews/dragon.gif) | ![Пингвин Tux и Windows 11](previews/tux.gif) |
-| [Скачать тему с драконом](https://github.com/B1MAS/wintux-grub-themes/releases/download/v1.0.0/WinTux-Dragon-1920x1200.zip) | [Скачать тему с пингвином](https://github.com/B1MAS/wintux-grub-themes/releases/download/v1.0.0/WinTux-Tux-1920x1200.zip) |
+| ![Switching between the Kali dragon and Windows 11](previews/dragon.gif) | ![Switching between Tux and Windows 11](previews/tux.gif) |
+| [Download the Dragon theme](https://github.com/B1MAS/wintux-grub-themes/releases/download/v1.0.0/WinTux-Dragon-1920x1200.zip) | [Download the Tux theme](https://github.com/B1MAS/wintux-grub-themes/releases/download/v1.0.0/WinTux-Tux-1920x1200.zip) |
 
-## Установка в Kali
+## Installation on Kali Linux
 
-Темы рассчитаны на уже настроенный графический GRUB с пунктами Kali Linux и Windows. Проверить доступность режима `1920x1200` можно командой `videoinfo` в консоли GRUB (клавиша **c** в меню, **Esc** для возврата).
+Both themes require a graphical GRUB menu with existing entries for Kali Linux and Windows. To check whether GRUB supports `1920x1200`, press **c** at the boot menu, run `videoinfo`, and press **Esc** to return.
 
-1. Скачайте ZIP нужного варианта и распакуйте его.
-2. Откройте терминал в распакованной папке, где лежит `install.sh`.
-3. Выполните `sudo sh install.sh`, затем перезагрузите компьютер.
+1. Download and extract the ZIP for your preferred theme.
+2. Open a terminal in the extracted folder that contains `install.sh`.
+3. Run `sudo sh install.sh`, then reboot.
 
-Скрипт копирует ресурсы в `/boot/grub/themes/`, создаёт настройку `/etc/default/grub.d/99-wintux11.cfg` и запускает `update-grub`. Меню ждёт выбора восемь секунд. Чтобы сменить оформление, запустите установщик второго варианта.
+The installer copies the theme files to `/boot/grub/themes/`, writes the settings to `/etc/default/grub.d/99-wintux11.cfg`, and runs `update-grub`. The boot menu waits eight seconds for a selection. To switch themes, run the other theme's installer.
 
-Чтобы вернуть прежнее оформление, удалите настройку темы и обновите GRUB:
+To restore your previous appearance, remove the WinTux settings and update GRUB.
 
 ```sh
 sudo rm -f /etc/default/grub.d/99-wintux11.cfg
 sudo update-grub
 ```
 
-## Основа и авторы
+## Credits
 
-Компоновка и шрифты взяты из [WinTux Dualboot Fullscreen GRUB Theme](https://github.com/AlexanderKh/wintux-dualboot-fullscreen-grub-theme) от AlexanderKh. Основа композиции с руками — [WinTux Dualboot](https://www.pling.com/p/1497147/) от ABOhiccups. Для этих вариантов графика переработана с помощью ImageGen. Исходные уведомления об авторстве и лицензии шрифтов включены в оба архива.
+The layout and fonts come from AlexanderKh's [WinTux Dualboot Fullscreen GRUB Theme](https://github.com/AlexanderKh/wintux-dualboot-fullscreen-grub-theme). The hands are based on [WinTux Dualboot by ABOhiccups](https://www.pling.com/p/1497147/). The artwork for these two variants was adapted with ImageGen. Both ZIPs include the original attribution notices and font licenses.
